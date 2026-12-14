@@ -18,6 +18,10 @@ python3 -m http.server 8000 --bind 127.0.0.1
   and `docs/`; update them together.
 - `index.md`: the page in Markdown, which Caddy serves at `/` to a request
   that accepts `text/markdown`. Update it with `index.html`.
+- `privacy/index.html`: what the site, the demo and a self-hosted Natel
+  record. Its facts come from the server's configuration, outside this
+  repository, and from the main repository's `docs/deployment.md`; update
+  them together.
 - `404.html`: the page Caddy answers with when a file doesn't exist, and
   `404.md` its Markdown answer.
 - `assets/style.css`: styles, with the app's colours from `src/index.css`.

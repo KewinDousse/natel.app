@@ -99,4 +99,6 @@ Natel is open source, under the
 [GitHub](https://github.com/KewinDousse/natel) ·
 [Demo](https://demo.natel.app/contacts) ·
 [Docs](https://github.com/KewinDousse/natel/tree/main/docs) ·
-[Changelog](https://github.com/KewinDousse/natel/blob/main/CHANGELOG.md)
+[Changelog](https://github.com/KewinDousse/natel/blob/main/CHANGELOG.md) ·
+[Privacy](https://natel.app/privacy/) ·
+[contact@natel.app](mailto:contact@natel.app)

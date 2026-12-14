@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy · Natel</title>
+  <meta name="description" content="What natel.app, the Natel demo and a Natel server you host record about you, how long it is kept and who receives it.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#D8261D" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#A11F18" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://natel.app/privacy/">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/work-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/style.css?v=9414e103942f">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://natel.app/privacy/">
+  <meta property="og:site_name" content="Natel">
+  <meta property="og:title" content="Privacy · Natel">
+  <meta property="og:description" content="What natel.app, the Natel demo and a Natel server you host record about you, how long it is kept and who receives it.">
+  <meta property="og:image" content="https://natel.app/assets/img/og-image-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Natel wordmark and the slogan “The contact editor your CardDAV server is missing.” beside a screenshot of the contact list and a contact’s page.">
+  <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://natel.app/privacy/#webpage",
+  "url": "https://natel.app/privacy/",
+  "name": "Privacy · Natel",
+  "description": "What natel.app, the Natel demo and a Natel server you host record about you, how long it is kept and who receives it.",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://natel.app/#website"
+  }
+}
+</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <a class="brand" href="/">
+          <img class="mark" src="/assets/img/natel-mark.svg" alt="" width="56" height="56">
+          <p class="wordmark"><img src="/assets/img/natel-wordmark-white.svg" alt="Natel" width="480" height="202"></p>
+        </a>
+        <h1 class="headline">Privacy</h1>
+        <p class="lede">natel.app sets no cookie and loads no tracking script. Its server keeps a short log of page visits, from which it counts visits without storing IP addresses. Kewin Dousse, Natel's author, runs the site.</p>
+      </div>
+    </div>
+    <ul class="tabs" aria-hidden="true">
+      <li>A–B</li><li>C–D</li><li>E–G</li><li>H–K</li><li>L–M</li><li class="on">N–P</li><li>Q–S</li><li>T–V</li><li>W–Z</li>
+    </ul>
+  </header>
+
+  <main id="main">
+    <section id="site" aria-labelledby="site-title">
+      <div class="wrap">
+        <h2 id="site-title">This website</h2>
+        <div class="section-body">
+          <dl class="faq">
+            <div><dt>Where it runs</dt><dd>On a server at Infomaniak, in Switzerland. Fonts, images and styles come from that server; no page asks another site for anything.</dd></div>
+            <div><dt>What the server logs</dt><dd>When your browser opens a page, the server records the request and its response: the time, the page, the status, your IP address and the headers your browser sends, such as its name, its language and the page you came from. The images, styles and fonts a page loads aren't logged.</dd></div>
+            <div><dt>How long</dt><dd>The log starts a new file every night and deletes each file a week later, so a visit stays in it for up to 8 days. The log is left out of backups.</dd></div>
+            <div><dt>Visit statistics</dt><dd>GoatCounter, running on the same server, reads the log to count visits. For each page view it keeps the time, the page, the referring page, the browser, the operating system, the country and region, and any campaign named in the link, but no IP address. To recognise a returning visitor, it holds the IP address and browser name in memory only, until 8 hours pass without a view. The statistics have no expiry date, and nightly backups of them are kept 30 days at Infomaniak, in Switzerland.</dd></div>
+            <div><dt>The standby copy</dt><dd>Cloudflare always serves standby.natel.app, a copy of this site, and can serve natel.app too if the server is down for long. Cloudflare receives the IP address and requests of those visits, under <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>, and the server above neither logs nor counts them.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <h2 id="demo-title">The demo</h2>
+        <div class="section-body">
+          <dl class="faq">
+            <div><dt>Where it runs</dt><dd>GitHub Pages serves demo.natel.app. GitHub receives your IP address and may log it, under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.</dd></div>
+            <div><dt>What you type</dt><dd>The demo has no server behind it. Its contacts, and your edits, stay in the browser tab and are gone when you reload it. Your display settings, such as language, theme and sort order, are kept in your browser.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="app" aria-labelledby="app-title">
+      <div class="wrap">
+        <h2 id="app-title">Natel on your server</h2>
+        <div class="section-body">
+          <dl class="faq">
+            <div><dt>Your contacts</dt><dd>Natel runs on your server. Your contacts and your password go to your CardDAV server, never to natel.app or its author.</dd></div>
+            <div><dt>Maps</dt><dd>When you choose an address on a contact's page, your browser opens it in the map service set in the settings: Apple Maps, Google Maps, OpenStreetMap or your phone's maps app. That service receives the address. The demo works the same way.</dd></div>
+            <div><dt>Update checks</dt><dd>When a signed-in user opens the app, your server can fetch the latest version number from GitHub Pages, at most once every 24 hours and again after a restart, or when someone checks by hand in the settings. The request carries no contact, password, installed version or identifier; GitHub sees your server's IP address. <a href="https://github.com/KewinDousse/natel/blob/main/docs/deployment.md#update-checks">Turn the checks off</a> with <code>NATEL_UPDATE_CHECKS=false</code>.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 id="contact-title">Contact</h2>
+        <div class="section-body">
+          <p>For a question about your data, or to ask for it to be deleted, write to <a href="mailto:contact@natel.app">contact@natel.app</a>. Cloudflare forwards that mail to the author's mailbox at Proton, in Switzerland. Issues about Natel itself go on <a href="https://github.com/KewinDousse/natel/issues">GitHub</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="brandline">
+        <img src="/assets/img/natel-mark-small.svg" alt="" width="32" height="32">
+        <p>Natel is open source, under the <a href="https://github.com/KewinDousse/natel/blob/main/LICENSE">MIT license</a>.</p>
+      </div>
+      <nav aria-label="Project">
+        <ul>
+          <li><a class="repo-link" href="https://github.com/KewinDousse/natel"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg>GitHub</a></li>
+          <li><a href="https://demo.natel.app/contacts">Demo</a></li>
+          <li><a href="https://github.com/KewinDousse/natel/tree/main/docs">Docs</a></li>
+          <li><a href="https://github.com/KewinDousse/natel/blob/main/CHANGELOG.md">Changelog</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="mailto:contact@natel.app">contact@natel.app</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

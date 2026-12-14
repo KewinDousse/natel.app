@@ -28,6 +28,12 @@ The homepage's JSON-LD links the `WebSite`, its English `WebPage` and the
 French interfaces; the page's language describes its actual text. Keep the page
 title, description and images aligned with the HTML and visible content.
 
+## Organization
+
+The homepage's JSON-LD also has an `Organization`, the `WebSite`'s publisher,
+with `contact@natel.app` and no postal address. The same address is in the
+footer of every page that has one, and on the privacy page.
+
 ## llms.txt
 
 The root `llms.txt` follows the [llms.txt proposal](https://llmstxt.org/) and links
