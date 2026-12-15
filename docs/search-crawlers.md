@@ -28,6 +28,12 @@ The homepage's JSON-LD links the `WebSite`, its English `WebPage` and the
 French interfaces; the page's language describes its actual text. Keep the page
 title, description and images aligned with the HTML and visible content.
 
+## Organization
+
+The homepage's JSON-LD also has an `Organization`, the `WebSite`'s publisher,
+with `contact@natel.app` and no postal address. The same address is in the
+footer of every page that has one, and on the privacy page.
+
 ## llms.txt
 
 The root `llms.txt` follows the [llms.txt proposal](https://llmstxt.org/) and links
@@ -36,6 +42,14 @@ it with `rel="describedby"`. Update its summary and links when the product's sco
 or documentation changes; keep version-specific details in the linked documents.
 It does not set crawler permissions or guarantee citations. Google says it is
 not needed for [AI features in Search](https://developers.google.com/search/docs/appearance/ai-features).
+
+## Markdown for agents
+
+The server answers `/` and 404s with `index.md` and `404.md` when the request's
+`Accept` header names `text/markdown`, and adds `Vary: Accept` to every response
+at `/` and every 404. The negotiation lives in the server's Caddyfile, outside
+this repository. `index.md` carries the homepage's text, without images or HTML,
+and the homepage links it as `rel="alternate"`.
 
 ## References
 

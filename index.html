@@ -14,6 +14,7 @@
   <!-- Each published page needs its own canonical and matching og:url. -->
   <link rel="canonical" href="https://natel.app/">
   <link rel="describedby" href="/llms.txt" type="text/plain">
+  <link rel="alternate" href="/index.md" type="text/markdown">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -50,7 +51,17 @@
       "name": "Natel",
       "url": "https://natel.app/",
       "inLanguage": "en",
-      "about": { "@id": "https://natel.app/#application" }
+      "about": { "@id": "https://natel.app/#application" },
+      "publisher": { "@id": "https://natel.app/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://natel.app/#organization",
+      "name": "Natel",
+      "url": "https://natel.app/",
+      "logo": "https://natel.app/assets/img/natel-mark.svg",
+      "email": "contact@natel.app",
+      "founder": { "@type": "Person", "name": "Kewin Dousse" }
     },
     {
       "@type": "WebPage",
@@ -70,6 +81,7 @@
       "url": "https://natel.app/",
       "description": "Natel is a lightweight, self-hosted web app for editing contacts on your existing CardDAV server. Tested with Baïkal, Radicale, Xandikos and Nextcloud.",
       "applicationCategory": "UtilitiesApplication",
+      "keywords": ["CardDAV web client", "contact editor", "web interface", "self-hosted"],
       "softwareRequirements": "An existing CardDAV server and account.",
       "inLanguage": ["en", "fr"],
       "isAccessibleForFree": true,
@@ -353,6 +365,8 @@
           <li><a href="https://demo.natel.app/contacts">Demo</a></li>
           <li><a href="https://github.com/KewinDousse/natel/tree/main/docs">Docs</a></li>
           <li><a href="https://github.com/KewinDousse/natel/blob/main/CHANGELOG.md">Changelog</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="mailto:contact@natel.app">contact@natel.app</a></li>
         </ul>
       </nav>
     </div>
