@@ -49,6 +49,11 @@ const tools = [
         if (/^(localhost\.?|.*\.localhost|127\..*|0\.0\.0\.0|\[::1?\])$/.test(url.hostname)) {
           return "Inside the container, localhost is Natel itself. Use the CardDAV server's service name in the same Compose file (such as http://baikal) or an address the container can reach.";
         }
+        if (url.hostname === "host.docker.internal") {
+          warnings.push(
+            'On Linux, add extra_hosts: ["host.docker.internal:host-gateway"] to the natel service, or the name does not resolve.',
+          );
+        }
         if (url.protocol === "http:") {
           warnings.push(
             "Natel sends the password to CARDDAV_URL with every request: keep http:// only if the server is on the same machine.",
@@ -58,11 +63,16 @@ const tools = [
           code.querySelector(".code-placeholder").textContent,
           () => url.origin,
         );
+      } else {
+        warnings.push(
+          `${code.querySelector(".code-placeholder").textContent} is a placeholder: replace it with the CardDAV server's origin.`,
+        );
       }
       return [
         compose,
         "",
         ...warnings,
+        "If a compose.yaml already defines other services, such as the CardDAV server, add the natel service under its services: and do not replace the file. A service name resolves only from that same file or a shared Docker network.",
         "Save as compose.yaml, run `docker compose up -d`, then open http://localhost:8080 and sign in with the CardDAV account.",
         "For access from another machine, HTTPS or a reverse proxy, follow https://raw.githubusercontent.com/KewinDousse/natel/main/docs/deployment.md",
         "Natel is beta software: export the address books, or back up the server, before the first edit.",

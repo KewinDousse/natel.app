@@ -31,7 +31,7 @@ needs to read or change contacts should use CardDAV on the server directly.
 - A server under a path needs a `/.well-known/carddav` redirect on its origin.
 - Xandikos checks no password by default: never point Natel straight at it, put an authenticating proxy in between.
 - SOGo ignores a stale ETag on delete: deleting a contact that changed elsewhere loses that change.
-- DAVx⁵ handles one group format, set by its "Contact group method": it can lose groups stored in the other one.
+- DAVx⁵ handles one group format, set by its "Contact group method": it can lose groups stored in the other one. In Natel's Settings → Address books, set the book to the matching format (group cards or categories); groups already stored the other way stay exposed.
 
 ## Project
 
