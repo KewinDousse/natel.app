@@ -24,6 +24,15 @@ set to the CardDAV server's origin, then sign in with the CardDAV account. The
 covers HTTPS and reverse proxies. Natel adds no API of its own: an agent that
 needs to read or change contacts should use CardDAV on the server directly.
 
+## Before you install
+
+- Natel is beta software: export the address books, or back up the server, before the first edit.
+- `CARDDAV_URL` is an origin without path, reached from inside the container, where `localhost` is Natel itself. Use `https://` unless the server is on the same machine.
+- A server under a path needs a `/.well-known/carddav` redirect on its origin.
+- Xandikos checks no password by default: never point Natel straight at it, put an authenticating proxy in between.
+- SOGo ignores a stale ETag on delete: deleting a contact that changed elsewhere loses that change.
+- DAVx⁵ handles one group format, set by its "Contact group method": it can lose groups stored in the other one.
+
 ## Project
 
 - [Overview](https://natel.app/): Features, data handling and self-hosting instructions.

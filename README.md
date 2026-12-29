@@ -4,9 +4,9 @@ The website for [Natel](https://github.com/KewinDousse/natel), served at
 <https://natel.app> from the root of the `main` branch: the server pulls it
 every minute, so a push to `main` is live within one.
 
-It is plain HTML and CSS, with one small script for the install tabs: no
-build step and no request to another host. To preview it, serve the folder
-and open the address it prints:
+It is plain HTML and CSS, with two small scripts: no build step and no
+request to another host. To preview it, serve the folder and open the address
+it prints:
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1

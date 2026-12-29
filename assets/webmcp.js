@@ -1,6 +1,6 @@
 // Offers the page's setup information as WebMCP tools, so an agent in the
-// browser doesn't have to scrape it. Both tools read what the site already
-// publishes, so there is no second copy of the facts to keep up to date.
+// browser doesn't have to scrape it. They read llms.txt and the page's
+// compose.yaml to avoid keeping another copy of them.
 const modelContext = document.modelContext ?? navigator.modelContext;
 
 const tools = [
@@ -27,18 +27,32 @@ const tools = [
         carddav_url: {
           type: "string",
           description:
-            "Origin of the user's CardDAV server, such as https://dav.example.com: no path, no password.",
+            "Origin of the user's CardDAV server as reached from inside the Natel container, such as https://dav.example.com: not localhost, no path, no password.",
         },
       },
     },
     async execute({ carddav_url: address } = {}) {
       const code = document.querySelector('[data-filename="compose.yaml"] code');
       let compose = code.textContent.trimEnd();
+      const warnings = [];
       if (address) {
         const url = URL.parse(address);
-        // An origin only: the value lands in YAML and must carry no secret.
-        if (!url || !/^https?:$/.test(url.protocol) || url.href !== `${url.origin}/`) {
-          return "carddav_url must be an origin such as https://dav.example.com, without path or credentials.";
+        // The value lands in YAML, where Compose expands "$": plain hosts only.
+        if (
+          !url ||
+          !/^https?:$/.test(url.protocol) ||
+          url.href !== `${url.origin}/` ||
+          !/^([a-z0-9._-]+|\[[0-9a-f:.]+\])$/.test(url.hostname)
+        ) {
+          return "carddav_url must be an origin such as https://dav.example.com, without path or credentials. For a server under a path, give its origin only: that origin then needs a /.well-known/carddav redirect to the path.";
+        }
+        if (/^(localhost\.?|.*\.localhost|127\..*|0\.0\.0\.0|\[::1?\])$/.test(url.hostname)) {
+          return "Inside the container, localhost is Natel itself. Use the CardDAV server's service name in the same Compose file (such as http://baikal) or an address the container can reach.";
+        }
+        if (url.protocol === "http:") {
+          warnings.push(
+            "Natel sends the password to CARDDAV_URL with every request: keep http:// only if the server is on the same machine.",
+          );
         }
         compose = compose.replace(
           code.querySelector(".code-placeholder").textContent,
@@ -48,6 +62,7 @@ const tools = [
       return [
         compose,
         "",
+        ...warnings,
         "Save as compose.yaml, run `docker compose up -d`, then open http://localhost:8080 and sign in with the CardDAV account.",
         "For access from another machine, HTTPS or a reverse proxy, follow https://raw.githubusercontent.com/KewinDousse/natel/main/docs/deployment.md",
         "Natel is beta software: export the address books, or back up the server, before the first edit.",
