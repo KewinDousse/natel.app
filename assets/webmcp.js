@@ -20,7 +20,7 @@ const tools = [
     name: "get_natel_compose_file",
     title: "Get Natel's compose.yaml",
     description:
-      "The compose.yaml that runs Natel with Docker on the user's own machine, next to an existing CardDAV server. It installs nothing by itself.",
+      "The compose.yaml that runs Natel with Docker on the user's own machine, next to an existing CardDAV server. It installs nothing by itself. Call about_natel first: some servers need extra setup.",
     inputSchema: {
       type: "object",
       properties: {
@@ -44,9 +44,9 @@ const tools = [
           url.href !== `${url.origin}/` ||
           !/^([a-z0-9._-]+|\[[0-9a-f:.]+\])$/.test(url.hostname)
         ) {
-          return "carddav_url must be an origin such as https://dav.example.com, without path or credentials. For a server under a path, give its origin only: that origin then needs a /.well-known/carddav redirect to the path.";
+          return "carddav_url must be an origin such as https://dav.example.com, without path or credentials. Give the origin only: Natel looks for the address books itself, including under /dav.php/. A server installed elsewhere under a path also needs a /.well-known/carddav redirect on that origin.";
         }
-        if (/^(localhost\.?|.*\.localhost|127\..*|0\.0\.0\.0|\[::1?\])$/.test(url.hostname)) {
+        if (/^(localhost\.?|.*\.localhost|127(\.\d+){3}|0\.0\.0\.0|\[::1?\])$/.test(url.hostname)) {
           return "Inside the container, localhost is Natel itself. Use the CardDAV server's service name in the same Compose file (such as http://baikal) or an address the container can reach.";
         }
         if (url.hostname === "host.docker.internal") {
