@@ -43,6 +43,11 @@ python3 -m http.server 8000 --bind 127.0.0.1
   repository, `pnpm brand:images --site ../natel.app/assets/img` renders
   them and copies the `og:image`.
 
+## llms.txt
+
+Its setup advice and server limits, and those `assets/webmcp.js` returns,
+come from the main repository's `docs/`; update them together.
+
 ## Measured figures
 
 The image size and RAM figures in "Self-host", in `index.html` and

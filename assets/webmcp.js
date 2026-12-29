@@ -73,6 +73,7 @@ const tools = [
         "",
         ...warnings,
         "If a compose.yaml already defines other services, such as the CardDAV server, add the natel service under its services: and do not replace the file. A service name resolves only from that same file or a shared Docker network.",
+        "Xandikos checks no password by default: put an authenticating proxy in front of it and point CARDDAV_URL at the proxy.",
         "Save as compose.yaml, run `docker compose up -d`, then open http://localhost:8080 and sign in with the CardDAV account.",
         "For access from another machine, HTTPS or a reverse proxy, follow https://raw.githubusercontent.com/KewinDousse/natel/main/docs/deployment.md",
         "Natel is beta software: export the address books, or back up the server, before the first edit.",
