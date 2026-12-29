@@ -28,6 +28,8 @@ python3 -m http.server 8000 --bind 127.0.0.1
 - `assets/tabs.js`: turns the Docker and bare-metal instructions into
   tabs. Without it, both show one after the other. It is a file rather
   than an inline script, so a `script-src 'self'` policy allows it.
+- `assets/webmcp.js`: offers `llms.txt` and the page's `compose.yaml` as
+  WebMCP tools to an agent in the browser.
 - `assets/fonts/`: Work Sans and Big Shoulders (latin and latin-ext subsets)
   from Fontsource, under the SIL Open Font License (`OFL-*.txt`).
 - `assets/img/`: the mark, the wordmark and the `og:image` from

@@ -20,7 +20,7 @@ tasks, offline editing or a hosted service: Natel is self-hosted only.
 
 To set it up, run the `ghcr.io/kewindousse/natel` Docker image with `CARDDAV_URL`
 set to the CardDAV server's origin, then sign in with the CardDAV account. The
-[deployment guide](https://github.com/KewinDousse/natel/blob/main/docs/deployment.md)
+[deployment guide](https://raw.githubusercontent.com/KewinDousse/natel/main/docs/deployment.md)
 covers HTTPS and reverse proxies. Natel adds no API of its own: an agent that
 needs to read or change contacts should use CardDAV on the server directly.
 
@@ -34,13 +34,13 @@ needs to read or change contacts should use CardDAV on the server directly.
 
 ## Documentation
 
-- [User guide](https://github.com/KewinDousse/natel/blob/main/docs/user-guide.md): Contacts, photos, groups, imports, exports and conflicts.
-- [Deployment](https://github.com/KewinDousse/natel/blob/main/docs/deployment.md): Docker setup, HTTPS, configuration and updates.
-- [Running without Docker](https://github.com/KewinDousse/natel/blob/main/docs/bare-metal.md): Build and run the app with Caddy and the session process.
-- [Compatibility](https://github.com/KewinDousse/natel/blob/main/docs/compatibility.md): Tested servers and clients, group formats and known limits.
-- [Troubleshooting](https://github.com/KewinDousse/natel/blob/main/docs/troubleshooting.md): Sign-in, server discovery, photos and support.
+- [User guide](https://raw.githubusercontent.com/KewinDousse/natel/main/docs/user-guide.md): Contacts, photos, groups, imports, exports and conflicts.
+- [Deployment](https://raw.githubusercontent.com/KewinDousse/natel/main/docs/deployment.md): Docker setup, HTTPS, configuration and updates.
+- [Running without Docker](https://raw.githubusercontent.com/KewinDousse/natel/main/docs/bare-metal.md): Build and run the app with Caddy and the session process.
+- [Compatibility](https://raw.githubusercontent.com/KewinDousse/natel/main/docs/compatibility.md): Tested servers and clients, group formats and known limits.
+- [Troubleshooting](https://raw.githubusercontent.com/KewinDousse/natel/main/docs/troubleshooting.md): Sign-in, server discovery, photos and support.
 
 ## Optional
 
-- [Changelog](https://github.com/KewinDousse/natel/blob/main/CHANGELOG.md): Release history and upgrade notes.
-- [Architecture](https://github.com/KewinDousse/natel/blob/main/docs/ARCHITECTURE.md): Static app, CardDAV proxy and in-memory sign-in sessions.
+- [Changelog](https://raw.githubusercontent.com/KewinDousse/natel/main/CHANGELOG.md): Release history and upgrade notes.
+- [Architecture](https://raw.githubusercontent.com/KewinDousse/natel/main/docs/ARCHITECTURE.md): Static app, CardDAV proxy and in-memory sign-in sessions.
