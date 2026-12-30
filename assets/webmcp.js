@@ -56,7 +56,7 @@ const tools = [
         }
         if (url.protocol === "http:") {
           warnings.push(
-            "Natel sends the password to CARDDAV_URL with every request: keep http:// only if the server is on the same machine.",
+            "Natel sends the password to CARDDAV_URL with every request: keep http:// only if the server is on the same machine or a trusted local container network.",
           );
         }
         compose = compose.replace(
