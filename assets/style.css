@@ -392,8 +392,17 @@ code {
 }
 .page-header .brand { justify-self: start; }
 .page-header .headline { margin: 0; max-width: none; font-size: 1.75rem; }
+.page-header .home-link { grid-area: home; justify-self: start; color: var(--on-surface); font-weight: 600; }
+/* Without a screenshot, the link stacks under the title, beside the logo. */
+.page-header:not(.with-shot) .wrap { grid-template-areas: "brand title" "brand home"; row-gap: 0; }
+.page-header:not(.with-shot) .brand { grid-area: brand; }
+.page-header:not(.with-shot) .headline { grid-area: title; }
+/* Too narrow to hold the link beside the logo. */
+@media (max-width: 22.49rem) {
+  .page-header:not(.with-shot) .wrap { grid-template-areas: "brand title" "home home"; row-gap: 0.5rem; }
+}
 .page-header.with-shot .wrap {
-  grid-template-areas: "brand" "title" "actions" "shot";
+  grid-template-areas: "brand" "title" "actions" "home" "shot";
   grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   padding-bottom: 1.5rem;
@@ -434,7 +443,18 @@ code {
 }
 
 @media (min-width: 48rem) {
-  .page-header.with-shot .wrap { padding-top: 2rem; }
+  .page-header.with-shot .wrap {
+    padding-top: 2rem;
+    grid-template-areas: "brand home" "title title" "actions actions" "shot shot";
+    grid-template-columns: auto 1fr;
+  }
+  .page-header:not(.with-shot) .wrap {
+    grid-template-areas: "brand title home";
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .page-header .home-link { justify-self: end; }
+  /* The right holds the link: the skip link takes the room after the logo. */
+  body:has(.page-header) .skip { right: auto; left: calc(var(--gutter) + 14rem); }
   .page-shot { justify-self: stretch; max-width: none; aspect-ratio: 1280 / 488; }
   .page-shot::after { inset: 51.2% 57.66% 0 40%; }
 }
@@ -442,7 +462,7 @@ code {
 /* From this width the buttons sit beside the title without wrapping it. */
 @media (min-width: 60rem) {
   .page-header.with-shot .wrap {
-    grid-template-areas: "brand brand" "title actions" "shot shot";
+    grid-template-areas: "brand home" "title actions" "shot shot";
     grid-template-columns: minmax(0, 1fr) auto;
   }
   .with-shot .actions { justify-self: end; }
@@ -451,24 +471,21 @@ code {
 /* The logo over the sections' headings and the title over their text. With a
    screenshot, the text is a column beside the window. */
 @media (min-width: 72rem) {
-  .page-header .wrap {
-    grid-template-columns: 14.5rem minmax(0, 1fr);
-    column-gap: 2.5rem;
-  }
+  .page-header .wrap { column-gap: 2.5rem; }
+  .page-header:not(.with-shot) .wrap { grid-template-columns: 14.5rem minmax(0, 1fr) auto; }
   .page-header.with-shot .wrap {
-    grid-template-areas: ". shot" "brand shot" "title shot" "actions shot" ". shot";
+    grid-template-areas: ". shot" "brand shot" "title shot" "actions shot" "home shot" ". shot";
     grid-template-columns: 22rem minmax(0, 1fr);
-    grid-template-rows: minmax(1.25rem, 1fr) auto auto auto minmax(1.25rem, 1fr);
+    grid-template-rows: minmax(1.25rem, 1fr) auto auto auto auto minmax(1.25rem, 1fr);
     padding-block: 0;
   }
   .with-shot .actions { justify-self: start; }
+  .page-header .home-link { justify-self: start; }
   .page-shot { align-self: center; justify-self: end; max-width: 56rem; margin-block: 2rem; }
-  /* The right holds the screenshot: the skip link takes the room after the logo. */
-  body:has(.with-shot) .skip { right: auto; left: calc(var(--gutter) + 14rem); }
 }
 
 @media (min-width: 90rem) {
-  .page-header .wrap { grid-template-columns: 24rem minmax(0, 60rem); }
+  .page-header:not(.with-shot) .wrap { grid-template-columns: 24rem minmax(0, 1fr) auto; }
   .page-header.with-shot .wrap { grid-template-columns: 24rem minmax(0, 1fr); }
   .page-shot { justify-self: start; }
 }
