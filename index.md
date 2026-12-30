@@ -46,7 +46,7 @@ shortcuts. Installable as an app.
 
 ### Your password and privacy
 
-- **Your password stays off disk.** Natel checks it against your server, with Digest or Basic authentication, and keeps it in memory for the session, up to 7 days. Your browser only holds a cookie that page scripts can't read.
+- **Your password stays off disk.** Natel only keeps it in memory, while you're signed in.
 - **No analytics in the app.** Your server only checks for new releases, and natel.app counts those checks. You can [turn this off](https://github.com/KewinDousse/natel/blob/main/docs/deployment.md#update-checks).
 
 ## Self-host
