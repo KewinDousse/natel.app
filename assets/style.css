@@ -386,6 +386,34 @@ code {
   }
 }
 
+/* A thin band for a page that is only text, so it starts on the first screen.
+   The title sits on the sections' text column. */
+.hero.slim { background: var(--surface); }
+.hero.slim .wrap { display: block; padding-block: 1.25rem; }
+.hero.slim .hero-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  max-width: none;
+  padding-bottom: 0;
+  clip-path: none;
+  box-shadow: none;
+}
+.hero.slim .headline { margin: 0; font-size: 1.5rem; }
+@media (min-width: 72rem) {
+  .hero.slim .hero-text {
+    display: grid;
+    grid-template-columns: 14.5rem minmax(0, 1fr);
+    column-gap: 2.5rem;
+  }
+  .hero.slim .brand { justify-self: start; }
+}
+
+@media (min-width: 90rem) {
+  .hero.slim .hero-text { grid-template-columns: 24rem minmax(0, 60rem); }
+}
+
 /* Sections */
 
 main section {

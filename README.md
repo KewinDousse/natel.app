@@ -4,9 +4,9 @@ The website for [Natel](https://github.com/KewinDousse/natel), served at
 <https://natel.app> from the root of the `main` branch: the server pulls it
 every minute, so a push to `main` is live within one.
 
-It is plain HTML and CSS, with one small script for the install tabs: no
-build step and no request to another host. To preview it, serve the folder
-and open the address it prints:
+It is plain HTML and CSS, with two small scripts: no build step and no
+request to another host. To preview it, serve the folder and open the address
+it prints:
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
@@ -16,11 +16,18 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 - `index.html`: the page. Its facts come from the main repository's README
   and `docs/`; update them together.
-- `404.html`: the page Caddy answers with when a file doesn't exist.
+- `index.md`: the page in Markdown, which Caddy serves at `/` to a request
+  that accepts `text/markdown`. Update it with `index.html`.
+- `privacy/index.html`: what the site and the demo record. Its facts come from
+  the server's configuration, outside this repository; update them together.
+- `404.html`: the page Caddy answers with when a file doesn't exist, and
+  `404.md` its Markdown answer.
 - `assets/style.css`: styles, with the app's colours from `src/index.css`.
 - `assets/tabs.js`: turns the Docker and bare-metal instructions into
   tabs. Without it, both show one after the other. It is a file rather
   than an inline script, so a `script-src 'self'` policy allows it.
+- `assets/webmcp.js`: offers `llms.txt` and the page's `compose.yaml` as
+  WebMCP tools to an agent in the browser.
 - `assets/fonts/`: Work Sans and Big Shoulders (latin and latin-ext subsets)
   from Fontsource, under the SIL Open Font License (`OFL-*.txt`).
 - `assets/img/`: the mark, the wordmark and the `og:image` from
@@ -34,18 +41,24 @@ python3 -m http.server 8000 --bind 127.0.0.1
   repository, `pnpm brand:images --site ../natel.app/assets/img` renders
   them and copies the `og:image`.
 
+## llms.txt
+
+Its setup advice and server limits, and those `assets/webmcp.js` returns,
+come from the main repository's `docs/`; update them together.
+
 ## Measured figures
 
-The image size and RAM figures in "Self-host" come from the "Build" section of
-`docs/ARCHITECTURE.md` in KewinDousse/natel. The note under them gives the
-platform and date of the measurement. Update both whenever that section
-has a new measurement.
+The image size and RAM figures in "Self-host", in `index.html` and
+`index.md`, come from the "Build" section of `docs/ARCHITECTURE.md` in
+KewinDousse/natel. The note under them gives the platform and date of the
+measurement. Update both whenever that section has a new measurement.
 
 ## Version
 
-The image tag in "Self-host" is the minor version, such as `0.3`, which
-always points to its newest patch: installs get fixes without a breaking
-change. Update it with each minor release of KewinDousse/natel.
+The image tag in "Self-host", in `index.html` and `index.md`, is the minor
+version, such as `0.3`, which always points to its newest patch: installs get
+fixes without a breaking change. Update it with each minor release of
+KewinDousse/natel.
 
 ## License
 
