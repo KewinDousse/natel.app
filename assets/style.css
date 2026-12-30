@@ -399,7 +399,7 @@ body:has(.page-header) .skip { right: var(--gutter); }
   grid-template-areas: "brand" "title" "actions" "shot";
   grid-template-columns: minmax(0, 1fr);
   justify-items: start;
-  padding-bottom: 0;
+  padding-bottom: 1.5rem;
 }
 .with-shot .brand { grid-area: brand; }
 .with-shot .headline { grid-area: title; }
@@ -418,36 +418,36 @@ body:has(.page-header) .skip { right: var(--gutter); }
   width: 100%;
   max-width: 23.5rem;
   position: relative;
-  aspect-ratio: 390 / 354;
+  aspect-ratio: 390 / 362;
   overflow: hidden;
-  border-radius: var(--radius-large) var(--radius-large) 0 0;
+  border-radius: var(--radius-large);
   background: var(--paper);
 }
 .page-shot img { width: 100%; }
 .page-shot::after {
   content: "";
   position: absolute;
-  inset: 66.5% 0 0 93.3%;
+  inset: 65% 0 0 93.3%;
   background: var(--paper);
 }
 
 @media (min-width: 48rem) {
+  .page-header.with-shot .wrap { padding-top: 2rem; }
+  .page-shot { justify-self: stretch; max-width: none; aspect-ratio: 1280 / 488; }
+  .page-shot::after { inset: 51.2% 57.66% 0 40%; }
+}
+
+/* From this width the buttons sit beside the title without wrapping it. */
+@media (min-width: 60rem) {
   .page-header.with-shot .wrap {
-    padding-top: 2rem;
-    grid-template-areas: "brand actions" "title title" "shot shot";
-    grid-template-columns: auto 1fr;
+    grid-template-areas: "brand brand" "title actions" "shot shot";
+    grid-template-columns: minmax(0, 1fr) auto;
   }
   .with-shot .actions { justify-self: end; }
-  .page-shot { justify-self: stretch; max-width: none; aspect-ratio: 1280 / 475; }
-  .page-shot::after { inset: 52.6% 57.66% 0 40%; }
-  /* Here the right holds the buttons or the screenshot: the skip link takes
-     the room after the logo. */
-  body:has(.with-shot) .skip { right: auto; left: calc(var(--gutter) + 14rem); }
 }
 
 /* The logo over the sections' headings and the title over their text. With a
-   screenshot, the text is a column beside it and the window stands on the
-   bar's bottom edge. */
+   screenshot, the text is a column beside the window. */
 @media (min-width: 72rem) {
   .page-header .wrap {
     grid-template-columns: 14.5rem minmax(0, 1fr);
@@ -457,10 +457,12 @@ body:has(.page-header) .skip { right: var(--gutter); }
     grid-template-areas: ". shot" "brand shot" "title shot" "actions shot" ". shot";
     grid-template-columns: 22rem minmax(0, 1fr);
     grid-template-rows: minmax(1.25rem, 1fr) auto auto auto minmax(1.25rem, 1fr);
-    padding-top: 0;
+    padding-block: 0;
   }
   .with-shot .actions { justify-self: start; }
-  .page-shot { align-self: end; justify-self: end; max-width: 56rem; margin-top: 2.25rem; }
+  .page-shot { align-self: center; justify-self: end; max-width: 56rem; margin-block: 2rem; }
+  /* The right holds the screenshot: the skip link takes the room after the logo. */
+  body:has(.with-shot) .skip { right: auto; left: calc(var(--gutter) + 14rem); }
 }
 
 @media (min-width: 90rem) {
@@ -469,10 +471,8 @@ body:has(.page-header) .skip { right: var(--gutter); }
   .page-shot { justify-self: start; }
 }
 
-/* What introduces a page, on the sections' text column. */
-.intro { padding-top: clamp(2rem, 5vw, 3.5rem); }
 /* Brings the first heading up on phones. */
-main .intro + section { padding-top: clamp(2rem, 5vw, 3.5rem); }
+.with-shot + main > section:first-child { padding-top: clamp(2rem, 5vw, 3.5rem); }
 
 /* Sections */
 
@@ -502,12 +502,11 @@ p:last-child { margin-bottom: 0; }
 .note { color: var(--muted); font-size: 0.9375rem; }
 
 @media (min-width: 72rem) {
-  main section > .wrap, .intro > .wrap {
+  main section > .wrap {
     display: grid;
     grid-template-columns: 14.5rem minmax(0, 1fr);
     column-gap: 2.5rem;
   }
-  .intro .section-body { grid-column: 2; }
   main section h2 {
     position: sticky;
     top: 2rem;
@@ -518,7 +517,7 @@ p:last-child { margin-bottom: 0; }
 }
 /* From 90rem, the same columns as the hero. */
 @media (min-width: 90rem) {
-  main section > .wrap, .intro > .wrap { grid-template-columns: 24rem minmax(0, 60rem); }
+  main section > .wrap { grid-template-columns: 24rem minmax(0, 60rem); }
   .section-body { max-width: 50rem; }
 }
 .section-body { min-width: 0; }
