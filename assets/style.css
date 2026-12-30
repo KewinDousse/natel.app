@@ -405,14 +405,16 @@ code {
 .with-shot .brand { grid-area: brand; }
 .with-shot .home-link { grid-area: home; justify-self: start; }
 .with-shot .headline { grid-area: title; }
-.with-shot .actions { grid-area: actions; justify-self: stretch; margin: 0; }
+/* Only as wide as the buttons, so that they grow to equal widths once stacked. */
+.with-shot .actions { grid-area: actions; margin: 0; }
 .with-shot .button { min-height: 2.75rem; }
-.with-shot .actions .button { width: auto; }
+.with-shot .actions .button { width: auto; flex: 1 0 auto; justify-content: center; }
 /* Keeps the title on two lines and the buttons on one. */
 /* In px and with a rem floor, so that a larger default font still applies. */
 @media (max-width: 359.98px) {
   .page-header.with-shot .headline { font-size: max(7.4vw, 1.5rem); }
-  .with-shot .actions .button { flex: auto; padding-inline: 0.75rem; }
+  .with-shot .actions { justify-self: stretch; }
+  .with-shot .actions .button { padding-inline: 0.75rem; }
 }
 
 /* A cut of the app's screenshot, ending between two rows. The A–Z rail is
@@ -438,15 +440,9 @@ code {
 }
 
 @media (min-width: 48rem) {
-  .page-header.with-shot .wrap {
-    padding-top: 2rem;
-    grid-template-areas: "brand home" "title title" "actions actions" "shot shot";
-    grid-template-columns: auto 1fr;
-  }
+  .page-header.with-shot .wrap { padding-top: 2rem; }
   .page-title { flex: 1; flex-flow: row wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; }
-  .with-shot .home-link { justify-self: end; }
   /* The right holds the link: the skip link takes the room between. */
-  body:has(.with-shot) .skip { right: auto; left: calc(var(--gutter) + 14rem); }
   body:has(.page-title) .skip { right: auto; left: 50%; translate: -50%; }
   .page-shot { justify-self: stretch; max-width: none; aspect-ratio: 1280 / 488; }
   .page-shot::after { inset: 51.2% 57.66% 0 40%; }
@@ -455,7 +451,7 @@ code {
 /* From this width the buttons sit beside the title without wrapping it. */
 @media (min-width: 60rem) {
   .page-header.with-shot .wrap {
-    grid-template-areas: "brand home" "title actions" "shot shot";
+    grid-template-areas: "brand brand" "title actions" "home home" "shot shot";
     grid-template-columns: minmax(0, 1fr) auto;
   }
   .with-shot .actions { justify-self: end; }
@@ -473,7 +469,8 @@ code {
     padding-block: 0;
   }
   .with-shot .actions { justify-self: start; }
-  .with-shot .home-link { justify-self: start; }
+  /* The right holds the screenshot: the skip link takes the room after the logo. */
+  body:has(.with-shot) .skip { right: auto; left: calc(var(--gutter) + 14rem); }
   .page-shot { align-self: center; justify-self: end; max-width: 56rem; margin-block: 2rem; }
 }
 
