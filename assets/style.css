@@ -263,8 +263,9 @@ code {
     background: var(--on-surface);
     color: var(--surface);
   }
-  .wrap { padding-right: calc(var(--gutter) + 5.5rem); }
-  .skip { right: calc(var(--gutter) + 5.5rem); }
+  /* Room for the tabs, on the pages that have them. */
+  :where(body:has(.tabs)) .wrap { padding-right: calc(var(--gutter) + 5.5rem); }
+  :where(body:has(.tabs)) .skip { right: calc(var(--gutter) + 5.5rem); }
 }
 
 /* Screenshots, in the hero. The desktop window always shows, since Natel is
@@ -359,7 +360,8 @@ code {
    column, up to 2rem short of the tabs, capped at 60rem. */
 @media (min-width: 90rem) {
   .headline { font-size: 2.5rem; }
-  .wrap {
+  .wrap { max-width: calc(2 * var(--gutter) + 86.5rem); }
+  :where(body:has(.tabs)) .wrap {
     max-width: calc(var(--gutter) + 86.5rem + 6.5rem);
     padding-right: 6.5rem;
   }
@@ -380,13 +382,7 @@ code {
   }
 }
 
-/* The header of the other pages: one low red bar. They have no thumb index, so
-   nothing is kept clear on the right. */
-body:has(.page-header) .wrap { padding-right: var(--gutter); }
-body:has(.page-header) .skip { right: var(--gutter); }
-@media (min-width: 90rem) {
-  body:has(.page-header) .wrap { max-width: calc(2 * var(--gutter) + 86.5rem); }
-}
+/* The header of the other pages: one low red bar. */
 .page-header .wrap {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -405,9 +401,12 @@ body:has(.page-header) .skip { right: var(--gutter); }
 .with-shot .headline { grid-area: title; }
 .with-shot .actions { grid-area: actions; justify-self: stretch; margin: 0; }
 .with-shot .button { min-height: 2.75rem; }
-/* Both buttons still fit on one line at this width. */
-@media (min-width: 22.5rem) {
-  .with-shot .actions .button { width: auto; }
+.with-shot .actions .button { width: auto; }
+/* Keeps the title on two lines and the buttons on one, so that the first
+   section heading still shows on the smallest phones. */
+@media (max-width: 22.49rem) {
+  .page-header.with-shot .headline { font-size: 7.4vw; }
+  .with-shot .actions .button { flex: auto; padding-inline: 0.75rem; }
 }
 
 /* A cut of the app's screenshot, ending between two rows. The A–Z rail is
@@ -471,7 +470,7 @@ body:has(.page-header) .skip { right: var(--gutter); }
   .page-shot { justify-self: start; }
 }
 
-/* Brings the first heading up on phones. */
+/* Brings the first heading up. */
 .with-shot + main > section:first-child { padding-top: clamp(2rem, 5vw, 3.5rem); }
 
 /* Sections */
