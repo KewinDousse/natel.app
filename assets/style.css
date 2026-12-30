@@ -169,13 +169,13 @@ code {
 
 /* Hero */
 
-.hero {
+.hero, .page-header {
   position: relative;
   background: var(--surface);
   color: var(--on-surface);
   overflow: hidden;
 }
-.hero :focus-visible { outline-color: var(--on-surface); }
+:is(.hero, .page-header) :focus-visible { outline-color: var(--on-surface); }
 .hero-text {
   display: grid;
   gap: 1.25rem;
@@ -209,12 +209,6 @@ code {
   max-width: 46ch;
   font-size: 1.125rem;
 }
-.tested {
-  margin: 0;
-  max-width: 46ch;
-  font-size: 0.9375rem;
-}
-.tested a { color: inherit; }
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -269,8 +263,9 @@ code {
     background: var(--on-surface);
     color: var(--surface);
   }
-  .wrap { padding-right: calc(var(--gutter) + 5.5rem); }
-  .skip { right: calc(var(--gutter) + 5.5rem); }
+  /* Room for the tabs, on the pages that have them. */
+  :where(body:has(.tabs)) .wrap { padding-right: calc(var(--gutter) + 5.5rem); }
+  :where(body:has(.tabs)) .skip { right: calc(var(--gutter) + 5.5rem); }
 }
 
 /* Screenshots, in the hero. The desktop window always shows, since Natel is
@@ -365,7 +360,8 @@ code {
    column, up to 2rem short of the tabs, capped at 60rem. */
 @media (min-width: 90rem) {
   .headline { font-size: 2.5rem; }
-  .wrap {
+  .wrap { max-width: calc(2 * var(--gutter) + 86.5rem); }
+  :where(body:has(.tabs)) .wrap {
     max-width: calc(var(--gutter) + 86.5rem + 6.5rem);
     padding-right: 6.5rem;
   }
@@ -386,33 +382,108 @@ code {
   }
 }
 
-/* A thin band for a page that is only text, so it starts on the first screen.
-   The title sits on the sections' text column. */
-.hero.slim { background: var(--surface); }
-.hero.slim .wrap { display: block; padding-block: 1.25rem; }
-.hero.slim .hero-text {
+/* The header of the other pages: one low red bar. */
+.page-header .wrap {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  max-width: none;
-  padding-bottom: 0;
-  clip-path: none;
-  box-shadow: none;
+  gap: 1rem 1.5rem;
+  padding-block: 1.25rem;
 }
-.hero.slim .headline { margin: 0; font-size: 1.5rem; }
-@media (min-width: 72rem) {
-  .hero.slim .hero-text {
-    display: grid;
-    grid-template-columns: 14.5rem minmax(0, 1fr);
-    column-gap: 2.5rem;
+.page-header .brand { justify-self: start; }
+.page-header .headline { margin: 0; max-width: none; font-size: 1.75rem; }
+.page-header .home-link { color: var(--on-surface); font-weight: 600; }
+/* The title and its link go under the logo when they don't fit beside it. */
+.page-title { flex: 1 0 auto; display: flex; flex-direction: column; align-items: flex-start; }
+.page-header.with-shot .wrap {
+  display: grid;
+  grid-template-areas: "brand" "title" "actions" "home" "shot";
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  padding-bottom: 1.5rem;
+}
+.with-shot .brand { grid-area: brand; }
+.with-shot .home-link { grid-area: home; justify-self: start; }
+.with-shot .headline { grid-area: title; }
+/* Only as wide as the buttons, so that they grow to equal widths once stacked. */
+.with-shot .actions { grid-area: actions; margin: 0; }
+.with-shot .button { min-height: 2.75rem; }
+.with-shot .actions .button { width: auto; flex: 1 0 auto; justify-content: center; }
+/* Keeps the title on two lines and the buttons on one. */
+/* In px and with a rem floor, so that a larger default font still applies. */
+@media (max-width: 359.98px) {
+  .page-header.with-shot .headline { font-size: max(7.4vw, 1.5rem); }
+  .with-shot .actions { justify-self: stretch; }
+  .with-shot .actions .button { padding-inline: 0.75rem; }
+}
+
+/* A cut of the app's screenshot, ending between two rows. The A–Z rail is
+   taller than the cut, so it is covered rather than sliced. Small screens get
+   the phone one: the desktop one would be too small to read. */
+.page-shot {
+  grid-area: shot;
+  justify-self: center;
+  width: 100%;
+  max-width: 23.5rem;
+  position: relative;
+  aspect-ratio: 390 / 362;
+  overflow: hidden;
+  border-radius: var(--radius-large);
+  background: var(--paper);
+}
+.page-shot img { width: 100%; }
+.page-shot::after {
+  content: "";
+  position: absolute;
+  inset: 65% 0 0 93.3%;
+  background: var(--paper);
+}
+
+@media (min-width: 48rem) {
+  .page-header.with-shot .wrap { padding-top: 2rem; }
+  .page-title { flex: 1; flex-flow: row wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; }
+  /* The right holds the link: the skip link takes the room between. */
+  body:has(.page-title) .skip { right: auto; left: 50%; translate: -50%; }
+  .page-shot { justify-self: stretch; max-width: none; aspect-ratio: 1280 / 488; }
+  .page-shot::after { inset: 51.2% 57.66% 0 40%; }
+}
+
+/* From this width the buttons sit beside the title without wrapping it. */
+@media (min-width: 60rem) {
+  .page-header.with-shot .wrap {
+    grid-template-areas: "brand brand" "title actions" "home home" "shot shot";
+    grid-template-columns: minmax(0, 1fr) auto;
   }
-  .hero.slim .brand { justify-self: start; }
+  .with-shot .actions { justify-self: end; }
+}
+
+/* The logo over the sections' headings and the title over their text. With a
+   screenshot, the text is a column beside the window. */
+@media (min-width: 72rem) {
+  .page-header .wrap { column-gap: 2.5rem; }
+  .page-header .wrap > .brand:has(+ .page-title) { flex: 0 0 14.5rem; }
+  .page-header.with-shot .wrap {
+    grid-template-areas: ". shot" "brand shot" "title shot" "actions shot" "home shot" ". shot";
+    grid-template-columns: 22rem minmax(0, 1fr);
+    grid-template-rows: minmax(1.25rem, 1fr) auto auto auto auto minmax(1.25rem, 1fr);
+    padding-block: 0;
+  }
+  /* The size of the home title, to hold its own beside the window. */
+  .page-header.with-shot .headline { font-size: 2.5rem; }
+  .with-shot .actions { justify-self: start; }
+  /* The right holds the screenshot: the skip link takes the room after the logo. */
+  body:has(.with-shot) .skip { right: auto; left: calc(var(--gutter) + 14rem); }
+  .page-shot { align-self: center; justify-self: end; max-width: 56rem; margin-block: 2rem; }
 }
 
 @media (min-width: 90rem) {
-  .hero.slim .hero-text { grid-template-columns: 24rem minmax(0, 60rem); }
+  .page-header .wrap > .brand:has(+ .page-title) { flex-basis: 24rem; }
+  .page-header.with-shot .wrap { grid-template-columns: 24rem minmax(0, 1fr); }
+  .page-shot { justify-self: start; }
 }
+
+/* Brings the first heading up. */
+.with-shot + main > section:first-child { padding-top: clamp(2rem, 5vw, 3.5rem); }
 
 /* Sections */
 
