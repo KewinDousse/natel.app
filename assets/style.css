@@ -468,6 +468,8 @@ code {
     grid-template-rows: minmax(1.25rem, 1fr) auto auto auto auto minmax(1.25rem, 1fr);
     padding-block: 0;
   }
+  /* The size of the home title, to hold its own beside the window. */
+  .page-header.with-shot .headline { font-size: 2.5rem; }
   .with-shot .actions { justify-self: start; }
   /* The right holds the screenshot: the skip link takes the room after the logo. */
   body:has(.with-shot) .skip { right: auto; left: calc(var(--gutter) + 14rem); }
