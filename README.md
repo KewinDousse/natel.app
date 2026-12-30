@@ -65,6 +65,12 @@ KewinDousse/natel.
 The site is available under the [MIT license](LICENSE). The fonts keep their
 own license.
 
+## Header cuts
+
+The header of `baikal/` shows the top of the desktop screenshot, or of the
+phone one on small screens. `assets/style.css` cuts them between two rows and
+covers the A–Z rail: check both after rendering the screenshots again.
+
 ## Screenshot encoding
 
 The website serves lossless WebP screenshots, with width-based sources. The

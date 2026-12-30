@@ -169,13 +169,13 @@ code {
 
 /* Hero */
 
-.hero {
+.hero, .page-header {
   position: relative;
   background: var(--surface);
   color: var(--on-surface);
   overflow: hidden;
 }
-.hero :focus-visible { outline-color: var(--on-surface); }
+:is(.hero, .page-header) :focus-visible { outline-color: var(--on-surface); }
 .hero-text {
   display: grid;
   gap: 1.25rem;
@@ -209,12 +209,6 @@ code {
   max-width: 46ch;
   font-size: 1.125rem;
 }
-.tested {
-  margin: 0;
-  max-width: 46ch;
-  font-size: 0.9375rem;
-}
-.tested a { color: inherit; }
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -386,33 +380,99 @@ code {
   }
 }
 
-/* A thin band for a page that is only text, so it starts on the first screen.
-   The title sits on the sections' text column. */
-.hero.slim { background: var(--surface); }
-.hero.slim .wrap { display: block; padding-block: 1.25rem; }
-.hero.slim .hero-text {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  max-width: none;
-  padding-bottom: 0;
-  clip-path: none;
-  box-shadow: none;
+/* The header of the other pages: one low red bar. They have no thumb index, so
+   nothing is kept clear on the right. */
+body:has(.page-header) .wrap { padding-right: var(--gutter); }
+body:has(.page-header) .skip { right: var(--gutter); }
+@media (min-width: 90rem) {
+  body:has(.page-header) .wrap { max-width: calc(2 * var(--gutter) + 86.5rem); }
 }
-.hero.slim .headline { margin: 0; font-size: 1.5rem; }
+.page-header .wrap {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem 1.5rem;
+  padding-block: 1.25rem;
+}
+.page-header .headline { margin: 0; max-width: none; font-size: 1.75rem; }
+.page-header.with-shot .wrap {
+  grid-template-areas: "brand" "title" "actions" "shot";
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  padding-bottom: 0;
+}
+.with-shot .brand { grid-area: brand; }
+.with-shot .headline { grid-area: title; }
+.with-shot .actions { grid-area: actions; justify-self: stretch; margin: 0; }
+.with-shot .button { min-height: 2.75rem; }
+/* Both buttons still fit on one line at this width. */
+@media (min-width: 22.5rem) {
+  .with-shot .actions .button { width: auto; }
+}
+
+/* A cut of the app's screenshot, ending between two rows. The A–Z rail is
+   taller than the cut, so it is covered rather than sliced. */
+.page-shot {
+  grid-area: shot;
+  justify-self: center;
+  width: 100%;
+  max-width: 23.5rem;
+  position: relative;
+  aspect-ratio: 390 / 354;
+  overflow: hidden;
+  border-radius: var(--radius-large) var(--radius-large) 0 0;
+  background: var(--paper);
+}
+.page-shot img { width: 100%; }
+.page-shot::after {
+  content: "";
+  position: absolute;
+  inset: 66.5% 0 0 93.3%;
+  background: var(--paper);
+}
+
+@media (min-width: 48rem) {
+  .page-header.with-shot .wrap {
+    padding-top: 2rem;
+    grid-template-areas: "brand actions" "title title" "shot shot";
+    grid-template-columns: auto 1fr;
+  }
+  .with-shot .actions { justify-self: end; }
+  .page-shot { justify-self: stretch; max-width: none; aspect-ratio: 1280 / 475; }
+  .page-shot::after { inset: 52.6% 57.66% 0 40%; }
+  /* Here the right holds the buttons or the screenshot: the skip link takes
+     the room after the logo. */
+  body:has(.with-shot) .skip { right: auto; left: calc(var(--gutter) + 14rem); }
+}
+
+/* The logo over the sections' headings and the title over their text. With a
+   screenshot, the text is a column beside it and the window stands on the
+   bar's bottom edge. */
 @media (min-width: 72rem) {
-  .hero.slim .hero-text {
-    display: grid;
+  .page-header .wrap {
     grid-template-columns: 14.5rem minmax(0, 1fr);
     column-gap: 2.5rem;
   }
-  .hero.slim .brand { justify-self: start; }
+  .page-header.with-shot .wrap {
+    grid-template-areas: ". shot" "brand shot" "title shot" "actions shot" ". shot";
+    grid-template-columns: 22rem minmax(0, 1fr);
+    grid-template-rows: minmax(1.25rem, 1fr) auto auto auto minmax(1.25rem, 1fr);
+    padding-top: 0;
+  }
+  .with-shot .actions { justify-self: start; }
+  .page-shot { align-self: end; justify-self: end; max-width: 56rem; margin-top: 2.25rem; }
 }
 
 @media (min-width: 90rem) {
-  .hero.slim .hero-text { grid-template-columns: 24rem minmax(0, 60rem); }
+  .page-header .wrap { grid-template-columns: 24rem minmax(0, 60rem); }
+  .page-header.with-shot .wrap { grid-template-columns: 24rem minmax(0, 1fr); }
+  .page-shot { justify-self: start; }
 }
+
+/* What introduces a page, on the sections' text column. */
+.intro { padding-top: clamp(2rem, 5vw, 3.5rem); }
+/* Brings the first heading up on phones. */
+main .intro + section { padding-top: clamp(2rem, 5vw, 3.5rem); }
 
 /* Sections */
 
@@ -442,11 +502,12 @@ p:last-child { margin-bottom: 0; }
 .note { color: var(--muted); font-size: 0.9375rem; }
 
 @media (min-width: 72rem) {
-  main section > .wrap {
+  main section > .wrap, .intro > .wrap {
     display: grid;
     grid-template-columns: 14.5rem minmax(0, 1fr);
     column-gap: 2.5rem;
   }
+  .intro .section-body { grid-column: 2; }
   main section h2 {
     position: sticky;
     top: 2rem;
@@ -457,7 +518,7 @@ p:last-child { margin-bottom: 0; }
 }
 /* From 90rem, the same columns as the hero. */
 @media (min-width: 90rem) {
-  main section > .wrap { grid-template-columns: 24rem minmax(0, 60rem); }
+  main section > .wrap, .intro > .wrap { grid-template-columns: 24rem minmax(0, 60rem); }
   .section-body { max-width: 50rem; }
 }
 .section-body { min-width: 0; }

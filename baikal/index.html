@@ -14,7 +14,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/work-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/style.css?v=aa3f72e7848a">
+  <link rel="stylesheet" href="/assets/style.css?v=6dd047b55d2f">
   <script src="/assets/tabs.js?v=3e4f7ae360ea" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://natel.app/baikal/">
@@ -47,47 +47,40 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="hero">
+  <header class="page-header with-shot">
     <div class="wrap">
-      <div class="hero-text">
-        <a class="brand" href="/">
-          <img class="mark" src="/assets/img/natel-mark.svg" alt="" width="56" height="56">
-          <p class="wordmark"><img src="/assets/img/natel-wordmark-white.svg" alt="Natel" width="480" height="202"></p>
-        </a>
-        <h1 class="headline">Edit your Baïkal contacts in the browser.</h1>
-        <p class="lede">Baïkal's web admin doesn't edit contacts. Natel is a web interface for editing contacts on any CardDAV server. It saves each change on your Baïkal server, and your phone picks it up at its next sync.</p>
-        <div class="actions">
-          <a class="button primary" href="https://demo.natel.app/contacts">Try the demo</a>
-          <a class="button secondary" href="#run">Set it up</a>
-        </div>
-        <p class="tested">Tested on Baïkal, Radicale, Xandikos and Nextcloud.</p>
+      <a class="brand" href="/">
+        <img class="mark" src="/assets/img/natel-mark.svg" alt="" width="56" height="56">
+        <p class="wordmark"><img src="/assets/img/natel-wordmark-white.svg" alt="Natel" width="480" height="202"></p>
+      </a>
+      <h1 class="headline">Edit your Baïkal contacts in the browser.</h1>
+      <div class="actions">
+        <a class="button primary" href="https://demo.natel.app/contacts">Try the demo</a>
+        <a class="button secondary" href="#run">Set it up</a>
       </div>
-      <figure class="shots-figure">
-        <div class="composition">
-          <div class="window cropped">
-            <picture>
-              <source type="image/webp" sizes="(min-width: 90rem) 48rem, (min-width: 72rem) 44rem, (min-width: 48rem) calc(100vw - 10rem), 100vw" media="(prefers-color-scheme: dark)" srcset="/assets/img/desktop-dark.webp 1280w, /assets/img/desktop-dark@2x.webp 2560w">
-              <source sizes="(min-width: 90rem) 48rem, (min-width: 72rem) 44rem, (min-width: 48rem) calc(100vw - 10rem), 100vw" media="(prefers-color-scheme: dark)" srcset="/assets/img/desktop-dark.png 1280w, /assets/img/desktop-dark@2x.png 2560w">
-              <source type="image/webp" sizes="(min-width: 90rem) 48rem, (min-width: 72rem) 44rem, (min-width: 48rem) calc(100vw - 10rem), 100vw" srcset="/assets/img/desktop-light.webp 1280w, /assets/img/desktop-light@2x.webp 2560w">
-              <img sizes="(min-width: 90rem) 48rem, (min-width: 72rem) 44rem, (min-width: 48rem) calc(100vw - 10rem), 100vw" fetchpriority="high" src="/assets/img/desktop-light.png" srcset="/assets/img/desktop-light.png 1280w, /assets/img/desktop-light@2x.png 2560w" width="1280" height="900" alt="Natel on a desktop screen: the contact list grouped by letter on the left, with a phone number or email on each row, and Caitlyn Kiramman's page on the right, with Call, Text and Email buttons, her phone, email, birthday and group.">
-            </picture>
-          </div>
-          <div class="phone">
-            <picture>
-              <source type="image/webp" sizes="(min-width: 90rem) 15rem, 12rem" media="(prefers-color-scheme: dark)" srcset="/assets/img/mobile-dark.webp 390w, /assets/img/mobile-dark@2x.webp 780w">
-              <source sizes="(min-width: 90rem) 15rem, 12rem" media="(prefers-color-scheme: dark)" srcset="/assets/img/mobile-dark.png 390w, /assets/img/mobile-dark@2x.png 780w">
-              <source type="image/webp" sizes="(min-width: 90rem) 15rem, 12rem" srcset="/assets/img/mobile-light.webp 390w, /assets/img/mobile-light@2x.webp 780w">
-              <img sizes="(min-width: 90rem) 15rem, 12rem" loading="lazy" src="/assets/img/mobile-light.png" srcset="/assets/img/mobile-light.png 390w, /assets/img/mobile-light@2x.png 780w" width="390" height="806" alt="The contact list on a phone: contacts grouped under red letters, each with a phone number or email address.">
-            </picture>
-          </div>
-        </div>
-      </figure>
+      <div class="page-shot">
+        <picture>
+          <source type="image/webp" media="(min-width: 48rem) and (prefers-color-scheme: dark)" srcset="/assets/img/desktop-dark.webp 1280w, /assets/img/desktop-dark@2x.webp 2560w" sizes="(min-width: 90rem) 56rem, (min-width: 72rem) calc(min(100vw, 76rem) - 8vw - 24.5rem), 92vw">
+          <source media="(min-width: 48rem) and (prefers-color-scheme: dark)" srcset="/assets/img/desktop-dark.png 1280w, /assets/img/desktop-dark@2x.png 2560w" sizes="(min-width: 90rem) 56rem, (min-width: 72rem) calc(min(100vw, 76rem) - 8vw - 24.5rem), 92vw">
+          <source type="image/webp" media="(min-width: 48rem)" srcset="/assets/img/desktop-light.webp 1280w, /assets/img/desktop-light@2x.webp 2560w" sizes="(min-width: 90rem) 56rem, (min-width: 72rem) calc(min(100vw, 76rem) - 8vw - 24.5rem), 92vw">
+          <source media="(min-width: 48rem)" srcset="/assets/img/desktop-light.png 1280w, /assets/img/desktop-light@2x.png 2560w" sizes="(min-width: 90rem) 56rem, (min-width: 72rem) calc(min(100vw, 76rem) - 8vw - 24.5rem), 92vw">
+          <source type="image/webp" media="(prefers-color-scheme: dark)" srcset="/assets/img/mobile-dark.webp 390w, /assets/img/mobile-dark@2x.webp 780w" sizes="(min-width: 26rem) 23.5rem, 92vw">
+          <source media="(prefers-color-scheme: dark)" srcset="/assets/img/mobile-dark.png 390w, /assets/img/mobile-dark@2x.png 780w" sizes="(min-width: 26rem) 23.5rem, 92vw">
+          <source type="image/webp" srcset="/assets/img/mobile-light.webp 390w, /assets/img/mobile-light@2x.webp 780w" sizes="(min-width: 26rem) 23.5rem, 92vw">
+          <img fetchpriority="high" src="/assets/img/mobile-light.png" srcset="/assets/img/mobile-light.png 390w, /assets/img/mobile-light@2x.png 780w" sizes="(min-width: 26rem) 23.5rem, 92vw" width="390" height="806" alt="Natel's contact list, grouped by letter under a search field; on wider screens, a contact's page is open beside it.">
+        </picture>
+      </div>
     </div>
-    <ul class="tabs" aria-hidden="true">
-      <li class="on">A–B</li><li>C–D</li><li>E–G</li><li>H–K</li><li>L–M</li><li>N–P</li><li>Q–S</li><li>T–V</li><li>W–Z</li>
-    </ul>
   </header>
   <main id="main">
+    <div class="intro">
+      <div class="wrap">
+        <div class="section-body">
+          <p>Baïkal's web admin doesn't edit contacts. Natel is a web interface for editing contacts on any CardDAV server. It saves each change on your Baïkal server, and your phone picks it up at its next sync.</p>
+          <p class="note">Tested on Baïkal, Radicale, Xandikos and Nextcloud.</p>
+        </div>
+      </div>
+    </div>
     <section id="why" aria-labelledby="why-title">
       <div class="wrap">
         <h2 id="why-title">How Natel works with Baïkal</h2>
