@@ -405,8 +405,9 @@ code {
 .with-shot .actions .button { width: auto; }
 /* Keeps the title on two lines and the buttons on one, so that the first
    section heading still shows on the smallest phones. */
-@media (max-width: 22.49rem) {
-  .page-header.with-shot .headline { font-size: 7.4vw; }
+/* In px and with a rem floor, so that a larger default font still applies. */
+@media (max-width: 359.98px) {
+  .page-header.with-shot .headline { font-size: max(7.4vw, 1.5rem); }
   .with-shot .actions .button { flex: auto; padding-inline: 0.75rem; }
 }
 
