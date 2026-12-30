@@ -384,36 +384,31 @@ code {
 
 /* The header of the other pages: one low red bar. */
 .page-header .wrap {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 1rem 1.5rem;
   padding-block: 1.25rem;
 }
 .page-header .brand { justify-self: start; }
 .page-header .headline { margin: 0; max-width: none; font-size: 1.75rem; }
-.page-header .home-link { grid-area: home; justify-self: start; color: var(--on-surface); font-weight: 600; }
-/* Without a screenshot, the link stacks under the title, beside the logo. */
-.page-header:not(.with-shot) .wrap { grid-template-areas: "brand title" "brand home"; row-gap: 0; }
-.page-header:not(.with-shot) .brand { grid-area: brand; }
-.page-header:not(.with-shot) .headline { grid-area: title; }
-/* Too narrow to hold the link beside the logo. */
-@media (max-width: 22.49rem) {
-  .page-header:not(.with-shot) .wrap { grid-template-areas: "brand title" "home home"; row-gap: 0.5rem; }
-}
+.page-header .home-link { color: var(--on-surface); font-weight: 600; }
+/* The title and its link go under the logo when they don't fit beside it. */
+.page-title { flex: 1 0 auto; display: flex; flex-direction: column; align-items: flex-start; }
 .page-header.with-shot .wrap {
+  display: grid;
   grid-template-areas: "brand" "title" "actions" "home" "shot";
   grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   padding-bottom: 1.5rem;
 }
 .with-shot .brand { grid-area: brand; }
+.with-shot .home-link { grid-area: home; justify-self: start; }
 .with-shot .headline { grid-area: title; }
 .with-shot .actions { grid-area: actions; justify-self: stretch; margin: 0; }
 .with-shot .button { min-height: 2.75rem; }
 .with-shot .actions .button { width: auto; }
-/* Keeps the title on two lines and the buttons on one, so that the first
-   section heading still shows on the smallest phones. */
+/* Keeps the title on two lines and the buttons on one. */
 /* In px and with a rem floor, so that a larger default font still applies. */
 @media (max-width: 359.98px) {
   .page-header.with-shot .headline { font-size: max(7.4vw, 1.5rem); }
@@ -448,13 +443,11 @@ code {
     grid-template-areas: "brand home" "title title" "actions actions" "shot shot";
     grid-template-columns: auto 1fr;
   }
-  .page-header:not(.with-shot) .wrap {
-    grid-template-areas: "brand title home";
-    grid-template-columns: auto minmax(0, 1fr) auto;
-  }
-  .page-header .home-link { justify-self: end; }
-  /* The right holds the link: the skip link takes the room after the logo. */
-  body:has(.page-header) .skip { right: auto; left: calc(var(--gutter) + 14rem); }
+  .page-title { flex: 1; flex-flow: row wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; }
+  .with-shot .home-link { justify-self: end; }
+  /* The right holds the link: the skip link takes the room between. */
+  body:has(.with-shot) .skip { right: auto; left: calc(var(--gutter) + 14rem); }
+  body:has(.page-title) .skip { right: auto; left: 50%; translate: -50%; }
   .page-shot { justify-self: stretch; max-width: none; aspect-ratio: 1280 / 488; }
   .page-shot::after { inset: 51.2% 57.66% 0 40%; }
 }
@@ -472,7 +465,7 @@ code {
    screenshot, the text is a column beside the window. */
 @media (min-width: 72rem) {
   .page-header .wrap { column-gap: 2.5rem; }
-  .page-header:not(.with-shot) .wrap { grid-template-columns: 14.5rem minmax(0, 1fr) auto; }
+  .page-header .wrap > .brand:has(+ .page-title) { flex: 0 0 14.5rem; }
   .page-header.with-shot .wrap {
     grid-template-areas: ". shot" "brand shot" "title shot" "actions shot" "home shot" ". shot";
     grid-template-columns: 22rem minmax(0, 1fr);
@@ -480,12 +473,12 @@ code {
     padding-block: 0;
   }
   .with-shot .actions { justify-self: start; }
-  .page-header .home-link { justify-self: start; }
+  .with-shot .home-link { justify-self: start; }
   .page-shot { align-self: center; justify-self: end; max-width: 56rem; margin-block: 2rem; }
 }
 
 @media (min-width: 90rem) {
-  .page-header:not(.with-shot) .wrap { grid-template-columns: 24rem minmax(0, 1fr) auto; }
+  .page-header .wrap > .brand:has(+ .page-title) { flex-basis: 24rem; }
   .page-header.with-shot .wrap { grid-template-columns: 24rem minmax(0, 1fr); }
   .page-shot { justify-self: start; }
 }
