@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy · Natel</title>
-  <meta name="description" content="What natel.app, the Natel demo and a Natel server you host record about you, how long it is kept and who receives it.">
+  <meta name="description" content="Who runs natel.app, what it records about you, how long it is kept and who receives it.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#D8261D" media="(prefers-color-scheme: light)">
@@ -19,7 +19,7 @@
   <meta property="og:url" content="https://natel.app/privacy/">
   <meta property="og:site_name" content="Natel">
   <meta property="og:title" content="Privacy · Natel">
-  <meta property="og:description" content="What natel.app, the Natel demo and a Natel server you host record about you, how long it is kept and who receives it.">
+  <meta property="og:description" content="Who runs natel.app, what it records about you, how long it is kept and who receives it.">
   <meta property="og:image" content="https://natel.app/assets/img/og-image-en.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -32,7 +32,7 @@
   "@id": "https://natel.app/privacy/#webpage",
   "url": "https://natel.app/privacy/",
   "name": "Privacy · Natel",
-  "description": "What natel.app, the Natel demo and a Natel server you host record about you, how long it is kept and who receives it.",
+  "description": "Who runs natel.app, what it records about you, how long it is kept and who receives it.",
   "inLanguage": "en",
   "isPartOf": {
     "@id": "https://natel.app/#website"
@@ -51,7 +51,6 @@
           <p class="wordmark"><img src="/assets/img/natel-wordmark-white.svg" alt="Natel" width="480" height="202"></p>
         </a>
         <h1 class="headline">Privacy</h1>
-        <p class="lede">natel.app sets no cookie and loads no tracking script. Its server keeps a short log of page visits, from which it counts visits without storing IP addresses. Kewin Dousse, Natel's author, runs the site.</p>
       </div>
     </div>
     <ul class="tabs" aria-hidden="true">
@@ -60,51 +59,16 @@
   </header>
 
   <main id="main">
-    <section id="site" aria-labelledby="site-title">
+    <section id="data" aria-labelledby="data-title">
       <div class="wrap">
-        <h2 id="site-title">This website</h2>
+        <h2 id="data-title">Your data</h2>
         <div class="section-body">
-          <dl class="faq">
-            <div><dt>Where it runs</dt><dd>On a server at Infomaniak, in Switzerland. Fonts, images and styles come from that server; no page asks another site for anything.</dd></div>
-            <div><dt>What the server logs</dt><dd>When your browser opens a page, the server records the request and its response: the time, the page, the status, your IP address and the headers your browser sends, such as its name, its language and the page you came from. The images, styles and fonts a page loads aren't logged.</dd></div>
-            <div><dt>How long</dt><dd>The log starts a new file every night and deletes each file a week later, so a visit stays in it for up to 8 days. The log is left out of backups.</dd></div>
-            <div><dt>Visit statistics</dt><dd>GoatCounter, running on the same server, reads the log to count visits. For each page view it keeps the time, the page, the referring page, the browser, the operating system, the country and region, and any campaign named in the link, but no IP address. To recognise a returning visitor, it holds the IP address and browser name in memory only, until 8 hours pass without a view. The statistics have no expiry date, and nightly backups of them are kept 30 days at Infomaniak, in Switzerland.</dd></div>
-            <div><dt>The standby copy</dt><dd>Cloudflare always serves standby.natel.app, a copy of this site, and can serve natel.app too if the server is down for long. Cloudflare receives the IP address and requests of those visits, under <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>, and the server above neither logs nor counts them.</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <section id="demo" aria-labelledby="demo-title">
-      <div class="wrap">
-        <h2 id="demo-title">The demo</h2>
-        <div class="section-body">
-          <dl class="faq">
-            <div><dt>Where it runs</dt><dd>GitHub Pages serves demo.natel.app. GitHub receives your IP address and may log it, under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.</dd></div>
-            <div><dt>What you type</dt><dd>The demo has no server behind it. Its contacts, and your edits, stay in the browser tab and are gone when you reload it. Your display settings, such as language, theme and sort order, are kept in your browser.</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <section id="app" aria-labelledby="app-title">
-      <div class="wrap">
-        <h2 id="app-title">Natel on your server</h2>
-        <div class="section-body">
-          <dl class="faq">
-            <div><dt>Your contacts</dt><dd>Natel runs on your server. Your contacts and your password go to your CardDAV server, never to natel.app or its author.</dd></div>
-            <div><dt>Maps</dt><dd>When you choose an address on a contact's page, your browser opens it in the map service set in the settings: Apple Maps, Google Maps, OpenStreetMap or your phone's maps app. That service receives the address. The demo works the same way.</dd></div>
-            <div><dt>Update checks</dt><dd>When a signed-in user opens the app, your server can fetch the latest version number from GitHub Pages, at most once every 24 hours and again after a restart, or when someone checks by hand in the settings. The request carries no contact, password, installed version or identifier; GitHub sees your server's IP address. <a href="https://github.com/KewinDousse/natel/blob/main/docs/deployment.md#update-checks">Turn the checks off</a> with <code>NATEL_UPDATE_CHECKS=false</code>.</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" aria-labelledby="contact-title">
-      <div class="wrap">
-        <h2 id="contact-title">Contact</h2>
-        <div class="section-body">
-          <p>For a question about your data, or to ask for it to be deleted, write to <a href="mailto:me+natel@kewindousse.ch">me+natel@kewindousse.ch</a>, the author's mailbox at Proton, in Switzerland. Issues about Natel itself go on <a href="https://github.com/KewinDousse/natel/issues">GitHub</a>.</p>
+          <p>natel.app is run by Kewin Dousse, in Switzerland: <a href="mailto:me+natel@kewindousse.ch">me+natel@kewindousse.ch</a>.</p>
+          <ul>
+            <li>The server, at Infomaniak in Switzerland, logs page visits with your IP address for up to 8 days, to run the site and count visits. The visit counts hold no IP address.</li>
+            <li>Cloudflare (United States) serves a standby copy of the site, and receives your IP address when you use it.</li>
+            <li>GitHub (United States) serves the demo, and receives your IP address.</li>
+          </ul>
         </div>
       </div>
     </section>
