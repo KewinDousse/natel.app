@@ -35,11 +35,18 @@ python3 -m http.server 8000 --bind 127.0.0.1
   demo reminders, in light and dark, at 1x and 2x: the desktop at 1280×900
   with Caitlyn Kiramman's page open and the phone at 390×806 on the list,
   for the hero, and two screens at 736×520 for "What it does", Luxanna
-  Crownguard's form and the list with its group menu open. The hero
+  Crownguard's form and the list with its group menu open. The home hero
   always shows the whole desktop, cropped at the bottom on phones and
-  beside the text, and adds the phone where there is room. In the main
+  beside the text, and adds the phone where there is room. `baikal/` shows
+  one of the two, see "Header cuts". In the main
   repository, `pnpm brand:images --site ../natel.app/assets/img` renders
   them and copies the `og:image`.
+
+## Header cuts
+
+The header of `baikal/` shows the top of the desktop screenshot, or of the
+phone one on small screens. `assets/style.css` cuts them between two rows and
+covers the A–Z rail: check both after rendering the screenshots again.
 
 ## llms.txt
 
@@ -64,12 +71,6 @@ KewinDousse/natel.
 
 The site is available under the [MIT license](LICENSE). The fonts keep their
 own license.
-
-## Header cuts
-
-The header of `baikal/` shows the top of the desktop screenshot, or of the
-phone one on small screens. `assets/style.css` cuts them between two rows and
-covers the A–Z rail: check both after rendering the screenshots again.
 
 ## Screenshot encoding
 

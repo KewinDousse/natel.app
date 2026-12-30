@@ -390,6 +390,7 @@ code {
   gap: 1rem 1.5rem;
   padding-block: 1.25rem;
 }
+.page-header .brand { justify-self: start; }
 .page-header .headline { margin: 0; max-width: none; font-size: 1.75rem; }
 .page-header.with-shot .wrap {
   grid-template-areas: "brand" "title" "actions" "shot";
@@ -410,7 +411,8 @@ code {
 }
 
 /* A cut of the app's screenshot, ending between two rows. The A–Z rail is
-   taller than the cut, so it is covered rather than sliced. */
+   taller than the cut, so it is covered rather than sliced. Small screens get
+   the phone one: the desktop one would be too small to read. */
 .page-shot {
   grid-area: shot;
   justify-self: center;
