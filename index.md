@@ -64,6 +64,7 @@ In a `compose.yaml`, set `CARDDAV_URL` to your CardDAV server's origin:
 services:
   natel:
     image: ghcr.io/kewindousse/natel:0.8
+    restart: unless-stopped
     environment:
       CARDDAV_URL: https://dav.example.com
     ports:
