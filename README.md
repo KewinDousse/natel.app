@@ -37,14 +37,14 @@ python3 -m http.server 8000 --bind 127.0.0.1
   for the hero, and two screens at 736×520 for "What it does", Luxanna
   Crownguard's form and the list with its group menu open. The home hero
   always shows the whole desktop, cropped at the bottom on phones and
-  beside the text, and adds the phone where there is room. `baikal/` shows
-  one of the two, see "Header cuts". In the main
+  beside the text, and adds the phone where there is room. `baikal/` and
+  `radicale/` show one of the two, see "Header cuts". In the main
   repository, `pnpm brand:images --site ../natel.app/assets/img` renders
   them and copies the `og:image`.
 
 ## Header cuts
 
-The header of `baikal/` shows the top of the desktop screenshot, or of the
+The header of `baikal/` and `radicale/` shows the top of the desktop screenshot, or of the
 phone one on small screens. `assets/style.css` cuts them between two rows and
 covers the A–Z rail: check both after rendering the screenshots again.
 
