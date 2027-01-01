@@ -40,8 +40,8 @@ shortcuts. Installable as an app.
 
 ### Your contacts
 
-- **What Natel doesn't show stays intact.** vCard fields Natel doesn't edit are written back as they were. Round-trip tests check this.
-- **Your phone's changes are safe.** If a contact changed elsewhere after Natel read it, you see a conflict, not an overwrite.
+- **Keeps the details it doesn't show.** Other apps can add their own fields to a contact. Natel leaves them in place when you save. Automated tests check this.
+- **Warns you about conflicting edits.** If a contact changed on your phone while you were editing it, Natel shows you the differences and you choose what to keep.
 - **Tested on real servers.** [Baïkal](https://natel.app/baikal/), [Radicale](https://natel.app/radicale/), [Xandikos](https://natel.app/xandikos/) and Nextcloud, in CI. SOGo has a known bug with deletes: see [compatibility](https://github.com/KewinDousse/natel/blob/main/docs/compatibility.md).
 
 ### Your password and privacy
