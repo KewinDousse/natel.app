@@ -51,10 +51,10 @@ shortcuts. Installable as an app.
 
 ## Self-host
 
-- Compressed image: 26 MB
+- Compressed image: 30 MB
 - RAM at idle: ~16 MB
 
-Measured on linux/amd64, 15 October 2026.
+Measured on linux/amd64, 1 January 2027.
 
 ### Docker
 
@@ -63,7 +63,7 @@ In a `compose.yaml`, set `CARDDAV_URL` to your CardDAV server's origin:
 ```yaml
 services:
   natel:
-    image: ghcr.io/kewindousse/natel:0.8
+    image: ghcr.io/kewindousse/natel:0.9
     restart: unless-stopped
     environment:
       CARDDAV_URL: https://dav.example.com
@@ -81,10 +81,10 @@ HTTPS, reverse proxies and other options, see the
 
 ### Bare metal
 
-You need Node 24 with pnpm, Go 1.27 and Caddy 2.11.7 or later.
+You need Node 24 with pnpm, Go 1.27.5 and Caddy 2.11.7 or later.
 
 1. Check out a release tag, then run `pnpm build` for the app and `go build` for `natel-session`.
-2. Copy `dist/` into a folder of its own, never the repository, with the Caddyfile and `natel-session`.
+2. Copy `dist/` into a folder of its own, never the repository, with the `Caddyfile`, `natel.caddy` and `natel-session`.
 3. Run Caddy under `natel-session` in its systemd service, with `CARDDAV_URL` set, then restart Caddy.
 
 Every command and setting:
