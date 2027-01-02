@@ -41,6 +41,8 @@ python3 -m http.server 8000 --bind 127.0.0.1
   `radicale/` and `xandikos/` show one of the two, see "Header cuts". In the main
   repository, `pnpm brand:images --site ../natel.app/assets/img` renders
   them and copies the `og:image`.
+  `linen.webp`, the home
+  hero's cloth, is noise blurred along both axes with ImageMagick.
 
 ## Header cuts
 

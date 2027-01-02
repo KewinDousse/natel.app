@@ -51,8 +51,8 @@ shortcuts. Installable as an app.
 
 ## Self-host
 
-- Compressed image: 30 MB
 - RAM at idle: ~16 MB
+- Compressed image: 30 MB
 
 Measured on linux/amd64, 1 January 2027.
 
