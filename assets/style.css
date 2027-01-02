@@ -34,16 +34,17 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* Colours are the app's own tokens (src/index.css). Red marks position
-   (bands, tabs), never actions. */
+/* Colours are the app's own tokens (src/index.css), except --wash, --rule and
+   --pane, further from the paper to set a long page's sections apart. Red marks
+   position (bands, tabs), never actions. */
 :root {
   color-scheme: light;
   --paper: #ffffff;
   --ink: #17181c;
   --muted: #5f6168;
-  --wash: #f4f4f3;
-  --rule: #e4e4e2;
-  --pane: #faf9f7;
+  --wash: #ededea;
+  --rule: #dddcd9;
+  --pane: #f5f3f0;
   --tint-blue: #c9dbee;
   --tint-sand: #e8d5b5;
   --surface: #d8261d;
@@ -67,9 +68,9 @@
     --paper: #121316;
     --ink: #ececec;
     --muted: #a2a4ab;
-    --wash: #1b1c20;
-    --rule: #2c2d32;
-    --pane: #17181b; /* darker than the app's, so that code stands out on it */
+    --wash: #292a2e;
+    --rule: #3a3c40;
+    --pane: #202125; /* between the paper and the wash, so that code stands out on it */
     --tint-blue: #2c3f55;
     --tint-sand: #4a3f2c;
     --surface: #a11f18;
@@ -83,9 +84,9 @@
   --paper: #121316;
   --ink: #ececec;
   --muted: #a2a4ab;
-  --wash: #1b1c20;
-  --rule: #2c2d32;
-  --pane: #17181b;
+  --wash: #292a2e;
+  --rule: #3a3c40;
+  --pane: #202125;
   --tint-blue: #2c3f55;
   --tint-sand: #4a3f2c;
   --surface: #a11f18;
@@ -185,7 +186,7 @@ code {
   overflow: hidden;
 }
 :is(.hero, .page-header) :focus-visible { outline-color: var(--on-surface); }
-.hero-text {
+.hero-text, .hero-after {
   display: grid;
   gap: 1.25rem;
   max-width: 44rem;
@@ -225,6 +226,8 @@ code {
   margin-top: 0.25rem;
 }
 .button {
+  --button: var(--on-surface);
+  --button-ground: var(--surface);
   display: inline-flex;
   align-items: center;
   min-height: 3rem;
@@ -232,16 +235,11 @@ code {
   border-radius: var(--radius-pill);
   font-weight: 700;
   text-decoration: none;
-  border: 2px solid var(--on-surface);
+  border: 2px solid var(--button);
   transition: background-color 120ms, color 120ms;
 }
-.button.primary {
-  background: var(--on-surface);
-  color: var(--surface);
-}
-.button.primary:hover { background: transparent; color: var(--on-surface); }
-.button.secondary { color: var(--on-surface); }
-.button.secondary:hover { background: var(--on-surface); color: var(--surface); }
+.button.primary, .button.secondary:hover { background: var(--button); color: var(--button-ground); }
+.button.secondary, .button.primary:hover { background: transparent; color: var(--button); }
 
 /* The thumb index of a paper address book, as on the brand images. */
 .tabs { display: none; }
@@ -281,7 +279,7 @@ code {
 .hero .wrap {
   padding-block: clamp(2rem, 4vw, 3.5rem);
   display: grid;
-  gap: 2.5rem;
+  gap: 1.25rem;
 }
 .shots-figure { margin: 0; }
 .composition { position: relative; }
@@ -300,17 +298,22 @@ code {
   box-shadow: 0 1px 2px rgb(60 0 0 / 0.3), 0 1rem 2.25rem rgb(60 0 0 / 0.38);
 }
 
-/* Phones: the red ends under the buttons and the shot sits on white,
-   overlapping the band's edge a little. */
+/* Phones: the shot comes right after the title, to be seen without scrolling.
+   It straddles the edge of the red, and the text and buttons follow on paper. */
 @media (max-width: 47.99rem) {
   .hero { background: var(--paper); }
   .hero-text {
     background: var(--surface);
     box-shadow: 0 0 0 100vmax var(--surface);
     clip-path: inset(-100vmax -100vmax 0 -100vmax);
-    padding-bottom: 4.5rem;
+    padding-bottom: 8rem;
   }
-  .shots-figure { margin-top: -4rem; }
+  .home .hero-text, .hero-after { gap: 1rem; }
+  .hero .wrap { padding-top: 1.5rem; }
+  .shots-figure { margin-top: -8rem; }
+  .hero-after { color: var(--ink); }
+  .hero-after :focus-visible { outline-color: var(--ink); }
+  .hero-after .button { --button: var(--ink); --button-ground: var(--paper); }
   .window {
     outline: 1px solid var(--rule);
     box-shadow: 0 0.4rem 1rem rgb(60 0 0 / 0.16);
@@ -319,12 +322,15 @@ code {
   .window.cropped img { height: 100%; object-fit: cover; object-position: top; }
 }
 
+/* Side by side where both fit, stacked at full width otherwise. */
 @media (max-width: 23.99rem) {
-  .actions .button { width: 100%; justify-content: center; }
+  .hero .actions { gap: 0.5rem; }
+  .hero .actions .button { flex: 1 1 auto; justify-content: center; padding-inline: 0.75rem; }
 }
 
 /* Tablets: a compact window below the text, with the phone at its lower right. */
 @media (min-width: 48rem) and (max-width: 63.99rem) {
+  .shots-figure { order: 1; margin-top: 1.25rem; }
   .composition { max-width: 40rem; margin-inline: auto; }
   .window { width: calc(100% - 4rem); }
   .phone {
@@ -341,6 +347,15 @@ code {
   .headline {
     margin-bottom: 0.5rem;
   }
+  /* The outer rows centre the text against the window. */
+  .hero .wrap {
+    grid-template-areas: ". shots" "text shots" "after shots" ". shots";
+    grid-template-rows: 1fr auto auto 1fr;
+    row-gap: 0;
+  }
+  .hero-text { grid-area: text; }
+  .hero-after { grid-area: after; margin-top: 1.25rem; }
+  .shots-figure { grid-area: shots; }
 }
 
 /* Wide screens: the text beside the window, whose bottom rows give way so
@@ -885,7 +900,7 @@ footer a { color: var(--ink); }
   opacity: 0.3;
 }
 .home .hero-text::before { display: none; }
-/* On phones the red stops under the buttons, and the cloth with it. */
+/* On phones the red stops behind the screenshot, and the cloth with it. */
 @media (max-width: 47.99rem) {
   .home .hero::before { display: none; }
   .home .hero-text { position: relative; isolation: isolate; }

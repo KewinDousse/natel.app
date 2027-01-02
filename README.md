@@ -22,7 +22,8 @@ python3 -m http.server 8000 --bind 127.0.0.1
   the server's configuration, outside this repository; update them together.
 - `404.html`: the page Caddy answers with when a file doesn't exist, and
   `404.md` its Markdown answer.
-- `assets/style.css`: styles, with the app's colours from `src/index.css`.
+- `assets/style.css`: styles, with the app's colours from `src/index.css`,
+  except the section backgrounds and rules, which contrast more.
 - `assets/tabs.js`: turns the Docker and bare-metal instructions into
   tabs. Without it, both show one after the other. It is a file rather
   than an inline script, so a `script-src 'self'` policy allows it.
