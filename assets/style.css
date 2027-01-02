@@ -112,6 +112,7 @@ body {
   font-family: var(--font-sans);
   font-size: 1.0625rem;
   line-height: 1.6;
+  overflow-wrap: break-word; /* addresses in the text, with a larger font */
   -webkit-font-smoothing: antialiased;
 }
 
@@ -205,6 +206,10 @@ code {
   line-height: 1;
 }
 .wordmark img { width: clamp(7rem, 12vw, 8.5rem); }
+/* Forced colours drop the red, so the white letters turn dark on a light canvas. */
+@media (forced-colors: active) and (prefers-color-scheme: light) {
+  .wordmark img { filter: invert(1); }
+}
 .headline {
   margin: 0;
   font-size: clamp(1.875rem, 3.4vw, 2.625rem);
@@ -605,13 +610,14 @@ p:last-child { margin-bottom: 0; }
 
 /* Self-host */
 
-/* Icon, figure and label. From 48rem, on the same two columns as "What it does". */
+/* Icon, figure and label. From 48rem, on the same two columns as "What it does".
+   One under the other where a column is too narrow for its longest word. */
 .stats {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.75rem), 1fr));
   gap: 1.25rem;
 }
 @media (min-width: 48rem) { .stats { gap: 2.5rem; } }
@@ -643,6 +649,7 @@ p:last-child { margin-bottom: 0; }
 .panel > :first-child { margin-top: 0; }
 .tablist {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.25rem;
   border-bottom: 1px solid var(--rule);
 }
@@ -879,7 +886,7 @@ footer a { color: var(--ink); }
   max-width: none;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(8rem, 30vw, 15rem);
+  font-size: clamp(min(8rem, 45vw), 30vw, 15rem);
   line-height: 0.9;
 }
 
